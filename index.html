@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kece Shop — E‑Commerce Colorful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff1f2; /* pink-50 */
+      --bg2:#eef2ff; /* indigo-50 */
+      --bg3:#ecfeff; /* cyan-50 */
+      --text:#0f172a; /* slate-900 */
+      --muted:#64748b; /* slate-500 */
+      --card:#ffffff;
+      --border:rgba(15,23,42,.08);
+      --brand1:#a855f7; /* purple */
+      --brand2:#06b6d4; /* cyan */
+      --brand3:#f59e0b; /* amber */
+      --success:#22c55e; --danger:#ef4444;
+      --shadow:0 10px 30px rgba(0,0,0,.10);
+    }
+    .dark{
+      --bg1:#020617; --bg2:#020617; --bg3:#020617; --text:#e2e8f0; --muted:#94a3b8;
+      --card:#0b1220; --border:rgba(255,255,255,.08);
+      --shadow:0 12px 34px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,Arial; color:var(--text); background:linear-gradient(180deg,var(--bg1),var(--bg2) 40%, var(--bg3));}
+    .container{max-width:1200px;margin:0 auto;padding:16px}
+
+    /* Navbar */
+    .nav{position:sticky;top:0;backdrop-filter:blur(10px); z-index:40; border-bottom:1px solid var(--border);
+      background:linear-gradient(0deg,rgba(255,255,255,.4),rgba(255,255,255,.4));}
+    .dark .nav{background:linear-gradient(0deg,rgba(2,6,23,.5),rgba(2,6,23,.5));}
+    .nav-inner{display:flex;align-items:center;gap:12px;padding:10px 16px;}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo-badge{width:36px;height:36px;border-radius:14px;box-shadow:var(--shadow);
+      background:conic-gradient(from 180deg at 50% 50%, var(--brand1), var(--brand2), var(--brand3), var(--brand1));}
+    .beta{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(168,85,247,.15);color:#7c3aed;border:1px solid rgba(168,85,247,.35)}
+
+    .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+    .input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none;box-shadow:var(--shadow)}
+    .input::placeholder{color:var(--muted)}
+    .field{position:relative;flex:1;min-width:240px;}
+    .field svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.6}
+    .select,.btn{padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;box-shadow:var(--shadow)}
+    .btn.icon{display:inline-flex;align-items:center;gap:8px}
+
+    /* Toolbar */
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-weight:600;font-size:13px}
+    .chip.active{background:linear-gradient(90deg, rgba(168,85,247,.18), rgba(6,182,212,.18));}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    @media (max-width:1100px){.grid{grid-template-columns:repeat(8,1fr)}}
+    @media (max-width:720px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .card{grid-column:span 3;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    @media (max-width:720px){.card{grid-column:span 4}}
+    .img{aspect-ratio:4/3;background:#00000010;display:grid;place-items:center;position:relative}
+    .img-badge{position:absolute;left:12px;top:12px;font-size:12px;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:999px}
+    .dark .img-badge{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.25)}
+    .img svg{width:100%;height:100%}
+
+    .content{padding:14px 14px 10px}
+    .title{font-weight:700;margin:4px 0 6px}
+    .muted{color:var(--muted);font-size:13px}
+    .price{font-weight:800;margin-top:8px}
+    .colors{display:flex;gap:6px;margin-top:10px}
+    .dot{width:16px;height:16px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 1px var(--border) inset}
+
+    .card-footer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px 16px}
+    .pill{padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:inline-flex;align-items:center;gap:6px;font-weight:600}
+
+    /* Cart drawer */
+    .drawer{position:fixed;inset:0 0 0 auto;width:420px;max-width:100%;background:var(--card);border-left:1px solid var(--border);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;z-index:60}
+    .drawer.open{transform:none}
+    .drawer-header{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .drawer-body{padding:16px;flex:1;overflow:auto}
+    .drawer-item{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+    .qty{display:flex;align-items:center;gap:6px}
+    .qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--card);cursor:pointer}
+    .drawer-footer{padding:16px;border-top:1px solid var(--border)}
+
+    /* Buttons */
+    .primary{background:linear-gradient(90deg,var(--brand1),var(--brand2));color:white;border:none}
+    .ghost{background:transparent}
+    .danger{background:transparent;border-color:rgba(239,68,68,.5);color:var(--danger)}
+
+    /* Badges */
+    .badge{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);background:rgba(6,182,212,.12)}
+
+    /* Footer perks */
+    .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+    @media (max-width:720px){.perks{grid-template-columns:1fr}}
+    .perk{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+    .perk svg{width:28px;height:28px}
+
+    /* Modal */
+    dialog{border:none;border-radius:18px;max-width:640px;width:92%;padding:0;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+    dialog::backdrop{background:rgba(0,0,0,.35)}
+    .modal-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .modal-body{padding:16px}
+    .close{border-radius:10px;border:1px solid var(--border);background:var(--card);padding:6px 10px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-inner container">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true"></div>
+        <div>KECE <span style="background:linear-gradient(90deg,var(--brand1),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent">SHOP</span></div>
+        <span class="beta">Beta</span>
+      </div>
+
+      <div class="field" style="max-width:520px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="search" class="input" placeholder="Cari produk kece…" />
+      </div>
+
+      <div class="nav-actions">
+        <select id="sort" class="select">
+          <option value="popular">Terpopuler</option>
+          <option value="low">Harga: Termurah</option>
+          <option value="high">Harga: Termahal</option>
+          <option value="new">Terbaru</option>
+        </select>
+        <button id="theme" class="btn icon" title="Tema">🌓</button>
+        <button id="open-cart" class="btn icon primary" title="Keranjang">🛒 <span id="cart-count" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOOLBAR -->
+    <section class="toolbar">
+      <div class="chips" id="cats"></div>
+      <span class="badge" id="result-info">Menampilkan 0 produk</span>
+    </section>
+
+    <!-- GRID -->
+    <section id="grid" class="grid" aria-live="polite"></section>
+
+    <!-- PERKS -->
+    <section class="perks">
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18l-1 7H4L3 3Z"/><path d="M5 10l1 9h12l1-9"/><circle cx="9" cy="21" r="1.5"/><circle cx="15" cy="21" r="1.5"/></svg>
+        <div><strong>Gratis Ongkir</strong><div class="muted">Minimal belanja 200K</div></div>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        <div><strong>Pengiriman Cepat</strong><div class="muted">1–2 hari kerja</div></div>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6l7-4Z"/></svg>
+        <div><strong>Pembayaran Aman</strong><div class="muted">Enkripsi end‑to‑end</div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="drawer-header">
+      <strong>Keranjang</strong>
+      <button id="close-cart" class="close">✕</button>
+    </div>
+    <div id="cart-list" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span class="muted">Subtotal</span>
+        <strong id="subtotal">Rp0</strong>
+      </div>
+      <button class="btn primary" style="width:100%">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- MODAL DETAIL -->
+  <dialog id="detail">
+    <div class="modal-head">
+      <strong id="detail-title">Detail Produk</strong>
+      <button class="close" onclick="document.getElementById('detail').close()">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+  </dialog>
+
+  <script>
+    // ---------------- Mock Data ----------------
+    const categories = [
+      { key: "all", label: "Semua" },
+      { key: "fashion", label: "Fashion" },
+      { key: "gadget", label: "Gadget" },
+      { key: "home", label: "Rumah" },
+      { key: "beauty", label: "Kecantikan" },
+      { key: "sports", label: "Olahraga" },
+    ];
+
+    const products = [
+      { id:1, name:"Aurora Sneakers", category:"fashion", price:549000, rating:4.7, reviews:312, colors:["#0ea5e9","#a78bfa","#f97316"], badge:"Terlaris" },
+      { id:2, name:"Nebula Headphones", category:"gadget", price:799000, rating:4.8, reviews:189, colors:["#22c55e","#0ea5e9"], badge:"Baru" },
+      { id:3, name:"Velvet Sofa Cushion", category:"home", price:129000, rating:4.4, reviews:76, colors:["#ef4444","#f59e0b","#22c55e"], badge:"Diskon" },
+      { id:4, name:"Quartz Smartwatch", category:"gadget", price:1199000, rating:4.6, reviews:254, colors:["#0ea5e9","#64748b"], badge:"Promo" },
+      { id:5, name:"Blossom Lip Tint", category:"beauty", price:99000, rating:4.5, reviews:420, colors:["#f43f5e","#fb7185","#fda4af"], badge:"Favorit" },
+      { id:6, name:"Flux Yoga Mat", category:"sports", price:189000, rating:4.3, reviews:63, colors:["#22c55e","#0ea5e9"], badge:"Eco" },
+      { id:7, name:"Cascade Hoodie", category:"fashion", price:349000, rating:4.2, reviews:52, colors:["#0ea5e9","#22c55e"], badge:"Hemat" },
+      { id:8, name:"Prism Desk Lamp", category:"home", price:289000, rating:4.1, reviews:33, colors:["#a78bfa","#f59e0b"], badge:"Baru" },
+      { id:9, name:"Galaxy Power Bank", category:"gadget", price:259000, rating:4.5, reviews:141, colors:["#0ea5e9","#f59e0b"], badge:"Best Deal" },
+      { id:10, name:"Velar Skipping Rope", category:"sports", price:59000, rating:4.0, reviews:21, colors:["#22c55e","#64748b"], badge:"Ringan" },
+      { id:11, name:"Aroma Diffuser", category:"home", price:199000, rating:4.6, reviews:84, colors:["#06b6d4","#a78bfa"], badge:"Relax" },
+      { id:12, name:"Stellar Makeup Brush", category:"beauty", price:149000, rating:4.4, reviews:72, colors:["#fb7185","#fda4af"], badge:"Halus" },
+    ];
+
+    // ---------------- Helpers ----------------
+    const formatIDR = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+
+    // ---------------- State ----------------
+    let state = {
+      query:"", cat:"all", sort:"popular",
+      cart:[], // {id, qty}
+      dark: false
+    };
+
+    // ---------------- Elements ----------------
+    const grid = document.getElementById('grid');
+    const catsEl = document.getElementById('cats');
+    const resultInfo = document.getElementById('result-info');
+    const search = document.getElementById('search');
+    const sort = document.getElementById('sort');
+    const drawer = document.getElementById('drawer');
+    const openCart = document.getElementById('open-cart');
+    const closeCart = document.getElementById('close-cart');
+    const cartList = document.getElementById('cart-list');
+    const subtotalEl = document.getElementById('subtotal');
+    const cartCount = document.getElementById('cart-count');
+    const themeBtn = document.getElementById('theme');
+    const detail = document.getElementById('detail');
+    const detailTitle = document.getElementById('detail-title');
+    const detailBody = document.getElementById('detail-body');
+
+    // ---------------- Init ----------------
+    function init(){
+      // Load from localStorage
+      try{
+        const saved = JSON.parse(localStorage.getItem('kece-state')||'{}');
+        state = {...state, ...saved};
+        if(state.dark) document.documentElement.classList.add('dark');
+      }catch(e){}
+
+      // Categories chips
+      categories.forEach(c => {
+        const b = document.createElement('button');
+        b.className='chip'; b.dataset.key=c.key; b.textContent=c.label;
+        b.addEventListener('click',()=>{ state.cat=c.key; render(); save(); });
+        catsEl.appendChild(b);
+      });
+
+      // Events
+      search.addEventListener('input', e=>{ state.query=e.target.value; render(); save(); });
+      sort.addEventListener('change', e=>{ state.sort=e.target.value; render(); save(); });
+      openCart.addEventListener('click', ()=>{ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); });
+      closeCart.addEventListener('click', ()=>{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); });
+      themeBtn.addEventListener('click', ()=>{ document.documentElement.classList.toggle('dark'); state.dark = document.documentElement.classList.contains('dark'); save(); });
+
+      // Prefill controls
+      search.value = state.query;
+      sort.value = state.sort;
+
+      render();
+    }
+
+    // ---------------- Render ----------------
+    function render(){
+      // Update chips state
+      catsEl.querySelectorAll('.chip').forEach(ch=>{
+        ch.classList.toggle('active', ch.dataset.key===state.cat);
+      });
+
+      // Filter
+      let list = products.filter(p => state.cat==='all' ? true : p.category===state.cat);
+      if(state.query.trim()){
+        const q = state.query.toLowerCase();
+        list = list.filter(p => p.name.toLowerCase().includes(q));
+      }
+      switch(state.sort){
+        case 'low': list.sort((a,b)=>a.price-b.price); break;
+        case 'high': list.sort((a,b)=>b.price-a.price); break;
+        case 'new': list.sort((a,b)=>b.id-a.id); break;
+        default: list.sort((a,b)=>b.rating-a.rating);
+      }
+      resultInfo.textContent = `Menampilkan ${list.length} produk`;
+
+      // Grid
+      grid.innerHTML = '';
+      list.forEach(p=> grid.appendChild(cardEl(p)) );
+
+      // Cart
+      renderCart();
+    }
+
+    function cardEl(p){
+      const card = document.createElement('article');
+      card.className='card';
+
+      const img = document.createElement('div');
+      img.className='img';
+      img.innerHTML = svgThumb(p.name);
+      const badge = document.createElement('span');
+      badge.className='img-badge';
+      badge.textContent=p.badge;
+      img.appendChild(badge);
+
+      const content = document.createElement('div');
+      content.className='content';
+      const title = document.createElement('div'); title.className='title'; title.textContent=p.name;
+      const meta = document.createElement('div'); meta.className='muted'; meta.textContent = `${stars(p.rating)} • ${p.reviews} ulasan`;
+      const price = document.createElement('div'); price.className='price'; price.textContent = formatIDR(p.price);
+
+      const colors = document.createElement('div'); colors.className='colors';
+      p.colors.forEach(c=>{const d=document.createElement('span'); d.className='dot'; d.style.background=c; colors.appendChild(d)});
+
+      const footer = document.createElement('div'); footer.className='card-footer';
+      const left = document.createElement('div'); left.className='pill'; left.innerHTML = `🏷️ <span>${p.category}</span>`;
+      const actions = document.createElement('div');
+      const btnView = document.createElement('button'); btnView.className='btn'; btnView.textContent='Lihat'; btnView.onclick=()=>openDetail(p);
+      const btnAdd = document.createElement('button'); btnAdd.className='btn primary'; btnAdd.textContent='Tambah'; btnAdd.onclick=()=>addToCart(p.id);
+      actions.append(btnView, btnAdd);
+      footer.append(left, actions);
+
+      content.append(title, meta, price, colors);
+      card.append(img, content, footer);
+      return card;
+    }
+
+    // ---------------- Cart ----------------
+    function cartItems(){
+      return state.cart.map(c=>({ ...products.find(p=>p.id===c.id), qty:c.qty }));
+    }
+
+    function renderCart(){
+      const items = cartItems();
+      cartList.innerHTML='';
+      if(items.length===0){
+        cartList.innerHTML = '<p class="muted">Keranjang masih kosong. Ayo belanja!</p>';
+      } else {
+        items.forEach(it=>{
+          const row = document.createElement('div'); row.className='drawer-item';
+          const thumb = document.createElement('div'); thumb.style.width='70px'; thumb.style.aspectRatio='4/3'; thumb.style.borderRadius='12px'; thumb.style.overflow='hidden'; thumb.innerHTML=svgThumb(it.name);
+          const info = document.createElement('div'); info.style.flex='1';
+          info.innerHTML = `<div style="font-weight:600">${it.name}</div><div class="muted">${formatIDR(it.price)}</div>`;
+
+          const qty = document.createElement('div'); qty.className='qty';
+          const minus = document.createElement('button'); minus.textContent='−'; minus.onclick=()=>updateQty(it.id, it.qty-1);
+          const num = document.createElement('span'); num.style.minWidth='24px'; num.style.textAlign='center'; num.textContent=it.qty;
+          const plus = document.createElement('button'); plus.textContent='+'; plus.onclick=()=>updateQty(it.id, it.qty+1);
+          const del = document.createElement('button'); del.className='btn danger'; del.textContent='Hapus'; del.onclick=()=>removeItem(it.id);
+          qty.append(minus,num,plus,del);
+
+          const right = document.createElement('div'); right.style.textAlign='right'; right.innerHTML = `<div style="font-weight:700">${formatIDR(it.price * it.qty)}</div>`;
+
+          row.append(thumb, info, qty, right);
+          cartList.appendChild(row);
+        })
+      }
+      const sub = items.reduce((s,i)=>s+i.price*i.qty,0);
+      subtotalEl.textContent = formatIDR(sub);
+      const totalQty = items.reduce((s,i)=>s+i.qty,0);
+      cartCount.textContent = totalQty;
+    }
+
+    function addToCart(id, qty=1){
+      const found = state.cart.find(i=>i.id===id);
+      if(found) found.qty += qty; else state.cart.push({id, qty});
+      renderCart();
+      save();
+    }
+    function updateQty(id, qty){
+      const it = state.cart.find(i=>i.id===id); if(!it) return;
+      it.qty = Math.max(1, qty); renderCart(); save();
+    }
+    function removeItem(id){
+      state.cart = state.cart.filter(i=>i.id!==id); renderCart(); save();
+    }
+
+    // ---------------- Detail Modal ----------------
+    function openDetail(p){
+      detailTitle.textContent = p.name;
+      detailBody.innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+          <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden">${svgThumb(p.name, true)}</div>
+          <div>
+            <div class="muted">Kategori: ${p.category}</div>
+            <div style="font-size:28px;font-weight:800;margin:4px 0">${formatIDR(p.price)}</div>
+            <div class="muted">${stars(p.rating)} • ${p.reviews} ulasan</div>
+            <div class="colors">${p.colors.map(c=>`<span class='dot' style='background:${c}'></span>`).join('')}</div>
+            <p style="margin:12px 0">Produk kece dengan kualitas juara. Nyaman dipakai, desain modern, dan tahan lama.</p>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="document.getElementById('detail').close()">Tutup</button>
+              <button class="btn primary" onclick="addToCart(${p.id}); document.getElementById('detail').close()">Tambah ke Keranjang</button>
+            </div>
+          </div>
+        </div>`;
+      detail.showModal();
+    }
+
+    // ---------------- Utils ----------------
+    function stars(v){
+      const full=Math.floor(v), half=v-full>=.5;
+      return '★'.repeat(full) + (half?'☆':'') + '☆'.repeat(5-full-(half?1:0));
+    }
+
+    function svgThumb(label, large=false){
+      const g1 = ['#06b6d4','#a78bfa','#f59e0b','#22c55e','#ef4444'][label.length % 5];
+      const g2 = ['#a78bfa','#f59e0b','#22c55e','#ef4444','#06b6d4'][label.length % 5];
+      const w = large? 960 : 800; const h = large? 720 : 600;
+      return `
+      <svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 ${w} ${h}'>
+        <defs>
+          <linearGradient id='g${label.replace(/\s/g,'')}' x1='0' x2='1' y1='0' y2='1'>
+            <stop offset='0%' stop-color='${g1}'/>
+            <stop offset='100%' stop-color='${g2}'/>
+          </linearGradient>
+          <filter id='b${label.replace(/\s/g,'')}'><feGaussianBlur stdDeviation='40'/></filter>
+        </defs>
+        <rect width='100%' height='100%' fill='url(#g${label.replace(/\s/g,'')})'/>
+        <g opacity='.35' filter='url(#b${label.replace(/\s/g,'')})'>
+          <circle cx='180' cy='120' r='90' fill='#ffffff'/>
+          <circle cx='${w-160}' cy='${h-140}' r='120' fill='#ffffff'/>
+        </g>
+        <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='${large?52:42}' font-family='Inter, Arial, sans-serif' font-weight='800'>${label}</text>
+      </svg>`
+    }
+
+    function save(){
+      try{ localStorage.setItem('kece-state', JSON.stringify({query:state.query, cat:state.cat, sort:state.sort, cart:state.cart, dark:state.dark})); }catch(e){}
+    }
+
+    // Boot
+    init();
+  </script>
+</body>
+</html>
